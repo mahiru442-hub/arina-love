@@ -1,0 +1,29 @@
+:root { color-scheme:dark; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#100d16; color:#faf8fb; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; min-height:100dvh; background:radial-gradient(ellipse at 50% 17%,#261d32 0, #100d16 55%,#0d0a10 100%); }
+.lock-screen { --key-size:clamp(58px, min(19.5vw, 13vh), 86px); width:min(100%,420px); min-height:100vh; min-height:100dvh; margin:0 auto; padding: max(22px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:16px; }
+.lock-header { display:flex; align-items:center; gap:10px; letter-spacing:.18em; color:#c8b6d2; font-size:11px; font-weight:600; }
+.lock-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:14px; background:rgba(205,167,231,.10); border:1px solid #a58cb84d; }
+.lock-prompt { text-align:center; width:100%; }
+h1 { margin:0; font-size:clamp(23px,6.3vw,32px); font-weight:650; letter-spacing:-.02em; }
+.lock-prompt > p { font-size:13px; color:#b8a9c3; margin:8px 0 0; }
+.pin-dots { display:flex; justify-content:center; gap:21px; margin:24px auto 0; }
+.pin-dots span { width:13px; height:13px; border:1.6px solid #e1d3ea; border-radius:50%; transition:background .12s,border-color .12s,transform .12s; }
+.pin-dots span.filled { background:#f2dff9; border-color:#f2dff9; transform:scale(1.12); }
+.lock-prompt .lock-status { min-height:19px; margin:13px 0 0; font-size:13px; color:#ffb1c3; }
+.keypad { width:max-content; display:grid; grid-template-columns:repeat(3,var(--key-size)); gap:clamp(12px,2.8vh,23px) clamp(17px,5.2vw,27px); }
+button { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer; }
+.digit,.delete-key { width:var(--key-size); height:var(--key-size); display:grid; place-items:center; border-radius:50%; }
+.digit { background:#2d2637; border:1px solid #5d5069; font-size:clamp(27px,8vw,38px); font-weight:460; transition:background .13s,transform .13s,border-color .13s; box-shadow:inset 0 1px 0 #ffffff0c; }
+.digit:active { background:#e9d7f3; color:#1b1222; transform:scale(.94); border-color:#e9d7f3; }
+.delete-key { background:transparent; border:0; color:#cdbbd9; }
+.delete-key:active { transform:scale(.92); color:white; }
+button:focus-visible,a:focus-visible { outline:2px solid #e6baee; outline-offset:4px; }
+.lock-footer a { color:#d9c6e4; text-decoration:none; font-size:14px; padding:14px 10px; display:inline-block; }
+.lock-footer a:hover { text-decoration:underline; }
+.lock-screen.busy .keypad { opacity:.6; pointer-events:none; }
+.pin-dots.error { animation:shake .35s ease; }
+@keyframes shake { 0%,100% { transform:translateX(0); } 25%,75% { transform:translateX(-7px); } 50% { transform:translateX(7px); } }
+@media(min-height:780px) { .lock-screen { justify-content:space-evenly; } }
+@media(max-height:570px) and (min-width:600px) { .lock-screen { width:min(100%,650px); display:grid; grid-template:"header header" auto "prompt keypad" 1fr "footer footer" auto / 1fr 1fr; align-items:center; } .lock-header {grid-area:header;justify-content:center;} .lock-prompt {grid-area:prompt;} .keypad {grid-area:keypad;justify-self:center;} .lock-footer {grid-area:footer;text-align:center;} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
